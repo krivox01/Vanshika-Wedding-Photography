@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanshika Wedding Photography | Cinematic Wedding Photographer</title>
+<meta name="description" content="Vanshika Wedding Photography — Professional cinematic wedding photographer specializing in luxury wedding photography, pre-wedding shoots, couple portraits and engagement photography.">
+<meta name="keywords" content="Wedding Photographer, Wedding Photography Studio, Cinematic Wedding Photography, Professional Wedding Photographer, Pre-Wedding Photography, Couple Portraits">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #D4AF37;
+  --lavender: #C084FC;
+  --bg: #0A0A0A;
+  --sky: #38BDF8;
+  --white: #F8F4EF;
+  --gray: #888;
+  --dark-gray: #1A1A1A;
+  --card-bg: #111111;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Sora', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 1.5rem 4rem;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: all 0.5s ease;
+}
+nav.scrolled {
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(20px);
+  padding: 1rem 4rem;
+  border-bottom: 1px solid rgba(212,175,55,0.15);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--white); font-weight: 300; }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-family: 'Sora', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(248,244,239,0.7);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1px; background: var(--gold);
+  transform: scaleX(0); transition: transform 0.3s ease;
+  transform-origin: left;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold) !important;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.65rem !important;
+  letter-spacing: 0.2em;
+  transition: all 0.3s ease !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--gold) !important; color: var(--bg) !important; }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; }
+.hamburger span { width: 24px; height: 1px; background: var(--white); transition: all 0.3s; display: block; }
+
+/* ── HERO ── */
+#hero {
+  position: relative; height: 100vh; width: 100%;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1519741347686-c1e0aadf4611?w=1920&q=80') center/cover no-repeat;
+  transform: scale(1.05);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+@keyframes heroZoom { from { transform: scale(1.05); } to { transform: scale(1.12); } }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(10,10,10,0.75) 0%, rgba(10,10,10,0.5) 50%, rgba(10,10,10,0.8) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center; padding: 0 2rem;
+  max-width: 900px;
+}
+.hero-eyebrow {
+  font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 2rem;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp 1s 0.3s forwards ease;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+.hero-title-line {
+  display: block; opacity: 0; transform: translateY(100%);
+  animation: revealLine 1s forwards cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-title-line:nth-child(1) { animation-delay: 0.6s; }
+.hero-title-line:nth-child(2) { animation-delay: 0.8s; }
+.hero-title-line:nth-child(3) { animation-delay: 1s; color: var(--gold); font-style: italic; }
+@keyframes revealLine { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.hero-sub {
+  font-size: 0.95rem; font-weight: 300; line-height: 1.8;
+  color: rgba(248,244,239,0.7); max-width: 560px; margin: 0 auto 3rem;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp 1s 1.2s forwards ease;
+}
+.hero-buttons {
+  display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp 1s 1.5s forwards ease;
+}
+.btn-primary {
+  background: var(--gold); color: var(--bg);
+  border: none; padding: 1rem 2.5rem;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative; overflow: hidden;
+}
+.btn-primary::before {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(255,255,255,0.2);
+  transform: translateX(-100%); transition: transform 0.4s ease;
+}
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-secondary {
+  background: transparent; color: var(--white);
+  border: 1px solid rgba(248,244,239,0.4); padding: 1rem 2.5rem;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.7rem; font-weight: 400;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.05); }
+.hero-scroll {
+  position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+  opacity: 0; animation: fadeUp 1s 2s forwards ease;
+}
+.hero-scroll span { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+.scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s infinite; }
+@keyframes scrollPulse { 0%,100% { opacity: 0.3; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(1.2); } }
+
+/* ── DIVIDER ── */
+.section-divider {
+  width: 100%; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(212,175,55,0.3), transparent);
+}
+.ornament {
+  text-align: center; margin: 2rem 0;
+  color: rgba(212,175,55,0.4); font-size: 1.2rem; letter-spacing: 0.5em;
+}
+
+/* ── SECTIONS COMMON ── */
+section { padding: 8rem 4rem; }
+.section-label {
+  font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.2rem; display: block;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400; line-height: 1.1;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+.reveal-delay-4 { transition-delay: 0.6s; }
+
+/* ── ABOUT ── */
+#about {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+  align-items: center; max-width: 1400px; margin: 0 auto;
+}
+.about-images {
+  position: relative; height: 700px;
+}
+.about-img-main {
+  position: absolute; top: 0; left: 0;
+  width: 75%; height: 85%;
+  object-fit: cover;
+  filter: brightness(0.85);
+  transition: transform 0.6s ease;
+}
+.about-img-main:hover { transform: scale(1.02); }
+.about-img-accent {
+  position: absolute; bottom: 0; right: 0;
+  width: 55%; height: 50%;
+  object-fit: cover;
+  border: 4px solid var(--bg);
+  filter: brightness(0.85);
+  transition: transform 0.6s ease;
+}
+.about-img-accent:hover { transform: scale(1.02); }
+.about-stat {
+  position: absolute; bottom: 55%; right: -2rem;
+  background: var(--gold); color: var(--bg);
+  padding: 1.5rem 2rem; text-align: center; z-index: 2;
+}
+.about-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 500; line-height: 1; display: block;
+}
+.about-stat-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; }
+.about-text { padding-right: 2rem; }
+.about-text p {
+  font-size: 0.95rem; line-height: 1.9; color: rgba(248,244,239,0.7);
+  margin-bottom: 1.5rem;
+}
+.about-signature {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 400; font-style: italic;
+  color: var(--gold); margin-top: 2rem;
+}
+.about-features {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem;
+}
+.about-feature {
+  border-left: 2px solid rgba(212,175,55,0.3); padding-left: 1.2rem;
+}
+.about-feature h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 500; margin-bottom: 0.3rem;
+}
+.about-feature p { font-size: 0.75rem; color: var(--gray); line-height: 1.6; }
+
+/* ── SERVICES ── */
+#services { background: var(--dark-gray); }
+.services-header { text-align: center; margin-bottom: 5rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+.services-header p { font-size: 0.95rem; color: var(--gray); line-height: 1.8; margin-top: 1.5rem; }
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  max-width: 1400px; margin: 0 auto;
+}
+.service-card {
+  position: relative; overflow: hidden; cursor: pointer;
+  height: 420px;
+  background: var(--card-bg);
+}
+.service-card-img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16,1,0.3,1);
+  filter: brightness(0.4);
+}
+.service-card:hover .service-card-img {
+  transform: scale(1.08);
+  filter: brightness(0.25);
+}
+.service-card-content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 2.5rem;
+}
+.service-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem; font-weight: 300;
+  color: rgba(212,175,55,0.2); line-height: 1;
+  transition: color 0.3s, transform 0.4s;
+}
+.service-card:hover .service-num { color: rgba(212,175,55,0.5); transform: translateY(-8px); }
+.service-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 500; margin: 0.5rem 0;
+  transition: color 0.3s;
+}
+.service-card:hover h3 { color: var(--gold); }
+.service-card p {
+  font-size: 0.8rem; color: rgba(248,244,239,0.5); line-height: 1.7;
+  max-height: 0; overflow: hidden; opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.4s ease;
+}
+.service-card:hover p { max-height: 100px; opacity: 1; }
+.service-tag {
+  display: inline-block; margin-top: 1rem;
+  font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); border-bottom: 1px solid var(--gold); padding-bottom: 2px;
+  opacity: 0; transition: opacity 0.4s ease 0.1s;
+}
+.service-card:hover .service-tag { opacity: 1; }
+
+/* ── PORTFOLIO ── */
+#portfolio { padding: 8rem 4rem; }
+.portfolio-header { text-align: center; margin-bottom: 4rem; }
+.portfolio-tabs {
+  display: flex; justify-content: center; gap: 0.5rem;
+  margin-bottom: 4rem; flex-wrap: wrap;
+}
+.tab-btn {
+  background: transparent; border: 1px solid rgba(248,244,239,0.15);
+  color: rgba(248,244,239,0.5);
+  padding: 0.6rem 1.8rem;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.3s;
+}
+.tab-btn.active, .tab-btn:hover {
+  background: var(--gold); border-color: var(--gold); color: var(--bg);
+}
+.portfolio-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px;
+  max-width: 1400px; margin: 0 auto;
+}
+.portfolio-item {
+  position: relative; overflow: hidden; cursor: pointer;
+  aspect-ratio: 3/4;
+}
+.portfolio-item:nth-child(1), .portfolio-item:nth-child(6) { grid-column: span 2; aspect-ratio: auto; height: 600px; }
+.portfolio-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16,1,0.3,1), filter 0.5s;
+}
+.portfolio-item:hover img { transform: scale(1.06); filter: brightness(0.7); }
+.portfolio-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.4s;
+  display: flex; align-items: flex-end; padding: 2rem;
+}
+.portfolio-item:hover .portfolio-overlay { opacity: 1; }
+.portfolio-overlay-icon {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 50px; height: 50px; border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: white; opacity: 0;
+  transition: opacity 0.3s ease 0.1s;
+}
+.portfolio-item:hover .portfolio-overlay-icon { opacity: 1; }
+.portfolio-overlay-text { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; }
+.portfolio-overlay-tag { font-size: 0.6rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+
+/* ── LIGHTBOX ── */
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(5,5,5,0.97); backdrop-filter: blur(20px);
+  align-items: center; justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner { position: relative; max-width: 90vw; max-height: 90vh; }
+.lightbox-inner img { max-width: 100%; max-height: 90vh; object-fit: contain; }
+.lightbox-close {
+  position: absolute; top: -3rem; right: 0;
+  background: none; border: none; color: white;
+  font-size: 1.5rem; cursor: pointer; font-family: 'Sora', sans-serif;
+  letter-spacing: 0.1em; font-size: 0.8rem; text-transform: uppercase;
+}
+.lightbox-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(212,175,55,0.2); border: 1px solid var(--gold);
+  color: var(--gold); width: 45px; height: 45px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1.2rem; transition: all 0.3s;
+}
+.lightbox-nav:hover { background: var(--gold); color: var(--bg); }
+.lightbox-prev { left: -60px; }
+.lightbox-next { right: -60px; }
+
+/* ── WHY CHOOSE US ── */
+#why { background: var(--dark-gray); padding: 8rem 4rem; }
+.why-inner { max-width: 1400px; margin: 0 auto; }
+.why-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+  align-items: center; margin-top: 5rem;
+}
+.why-image { position: relative; }
+.why-image img {
+  width: 100%; height: 600px; object-fit: cover; filter: brightness(0.85);
+}
+.why-image-badge {
+  position: absolute; bottom: 3rem; right: -3rem;
+  background: var(--bg); border: 1px solid rgba(212,175,55,0.3);
+  padding: 2rem; text-align: center; min-width: 180px;
+}
+.why-image-badge .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem; color: var(--gold); display: block; line-height: 1;
+}
+.why-image-badge .lbl { font-size: 0.65rem; letter-spacing: 0.2em; color: var(--gray); text-transform: uppercase; }
+.why-points { display: flex; flex-direction: column; gap: 2.5rem; }
+.why-point { display: flex; gap: 1.5rem; align-items: flex-start; }
+.why-point-icon {
+  width: 48px; height: 48px; flex-shrink: 0;
+  border: 1px solid rgba(212,175,55,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; transition: all 0.3s;
+}
+.why-point:hover .why-point-icon { background: var(--gold); border-color: var(--gold); }
+.why-point h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 500; margin-bottom: 0.4rem;
+}
+.why-point p { font-size: 0.82rem; color: var(--gray); line-height: 1.8; }
+
+/* ── TESTIMONIALS ── */
+#testimonials { padding: 8rem 4rem; }
+.testimonials-header { text-align: center; margin-bottom: 5rem; }
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;
+  max-width: 1200px; margin: 0 auto;
+}
+.testimonial-card {
+  background: var(--card-bg); border: 1px solid rgba(248,244,239,0.06);
+  padding: 3rem; position: relative;
+  transition: border-color 0.3s, transform 0.4s;
+}
+.testimonial-card:hover { border-color: rgba(212,175,55,0.3); transform: translateY(-4px); }
+.testimonial-card::before {
+  content: '\201C';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 6rem; line-height: 0; position: absolute;
+  top: 3.5rem; left: 2.5rem; color: rgba(212,175,55,0.15);
+}
+.stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.1em; margin-bottom: 1.5rem; }
+.testimonial-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-weight: 300; font-style: italic;
+  line-height: 1.8; color: rgba(248,244,239,0.85);
+  margin-bottom: 2rem;
+}
+.testimonial-author { display: flex; align-items: center; gap: 1rem; }
+.testimonial-avatar {
+  width: 50px; height: 50px; border-radius: 50%;
+  object-fit: cover; border: 2px solid rgba(212,175,55,0.3);
+}
+.testimonial-name { font-weight: 500; font-size: 0.9rem; }
+.testimonial-event { font-size: 0.7rem; color: var(--gold); letter-spacing: 0.1em; }
+.testimonials-grid .testimonial-card:last-child {
+  grid-column: span 2;
+}
+
+/* ── CONTACT ── */
+#contact { background: var(--dark-gray); padding: 8rem 4rem; }
+.contact-inner { max-width: 1400px; margin: 0 auto; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; margin-top: 5rem; }
+.contact-info { display: flex; flex-direction: column; gap: 3rem; }
+.contact-info-item { border-left: 2px solid rgba(212,175,55,0.3); padding-left: 1.5rem; }
+.contact-info-item .lbl { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; display: block; }
+.contact-info-item a, .contact-info-item p {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+  color: var(--white); text-decoration: none; line-height: 1.4;
+  transition: color 0.3s;
+}
+.contact-info-item a:hover { color: var(--gold); }
+.map-container { margin-top: 3rem; width: 100%; height: 220px; overflow: hidden; border: 1px solid rgba(248,244,239,0.08); }
+.map-container iframe { width: 100%; height: 100%; border: none; filter: invert(0.9) hue-rotate(180deg) saturate(0.5); }
+.contact-form-wrap { background: var(--card-bg); border: 1px solid rgba(248,244,239,0.06); padding: 3.5rem; }
+.contact-form-wrap h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 400; margin-bottom: 2.5rem;
+  color: var(--white);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-group.full { margin-bottom: 1.5rem; }
+.form-group label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); }
+.form-group input, .form-group select, .form-group textarea {
+  background: rgba(248,244,239,0.04); border: 1px solid rgba(248,244,239,0.1);
+  color: var(--white); padding: 0.9rem 1.2rem;
+  font-family: 'Sora', sans-serif; font-size: 0.85rem;
+  outline: none; transition: border-color 0.3s;
+  width: 100%;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+.form-group select option { background: #1A1A1A; }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-submit {
+  width: 100%; padding: 1.1rem;
+  background: var(--gold); border: none; color: var(--bg);
+  font-family: 'Sora', sans-serif; font-size: 0.75rem;
+  font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.3s; margin-top: 1rem;
+}
+.form-submit:hover { background: #c9a226; }
+
+/* ── FOOTER ── */
+footer {
+  background: #050505; border-top: 1px solid rgba(248,244,239,0.06);
+  padding: 4rem 4rem 2rem;
+}
+.footer-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem;
+  padding-bottom: 3rem; border-bottom: 1px solid rgba(248,244,239,0.06);
+}
+.footer-brand .logo {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.8rem;
+  color: var(--gold); display: block; margin-bottom: 1rem;
+}
+.footer-brand p { font-size: 0.82rem; color: var(--gray); line-height: 1.8; max-width: 300px; }
+.footer-col h4 { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+.footer-col ul a { font-size: 0.82rem; color: var(--gray); text-decoration: none; transition: color 0.3s; }
+.footer-col ul a:hover { color: var(--white); }
+.footer-bottom {
+  max-width: 1400px; margin: 2rem auto 0;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-bottom p { font-size: 0.72rem; color: rgba(136,136,136,0.5); }
+
+/* ── FLOATING WHATSAPP ── */
+.wa-float {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: #25D366; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 25px rgba(37,211,102,0.4);
+  text-decoration: none; transition: transform 0.3s, box-shadow 0.3s;
+  animation: waPulse 3s infinite;
+}
+.wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 35px rgba(37,211,102,0.6); }
+@keyframes waPulse {
+  0%,100% { box-shadow: 0 4px 25px rgba(37,211,102,0.4); }
+  50% { box-shadow: 0 4px 40px rgba(37,211,102,0.7), 0 0 0 10px rgba(37,211,102,0.08); }
+}
+.wa-float svg { width: 28px; height: 28px; fill: white; }
+
+/* ── MOBILE ── */
+@media (max-width: 1024px) {
+  section { padding: 6rem 2.5rem; }
+  #about { grid-template-columns: 1fr; gap: 4rem; }
+  .about-images { height: 450px; }
+  .about-stat { right: 0; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: 1fr; gap: 4rem; }
+  .why-image-badge { right: 0; }
+  .contact-grid { grid-template-columns: 1fr; gap: 4rem; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 1.2rem 1.5rem; }
+  nav.scrolled { padding: 0.8rem 1.5rem; }
+  .nav-links { display: none; flex-direction: column; gap: 2rem; position: fixed; inset: 0; background: rgba(10,10,10,0.97); justify-content: center; align-items: center; }
+  .nav-links.open { display: flex; }
+  .nav-links a { font-size: 1rem; }
+  .hamburger { display: flex; }
+  section { padding: 5rem 1.5rem; }
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .services-grid { grid-template-columns: 1fr; }
+  .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+  .portfolio-item:nth-child(1), .portfolio-item:nth-child(6) { grid-column: span 2; height: 350px; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .testimonials-grid .testimonial-card:last-child { grid-column: span 1; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .lightbox-prev { left: -10px; }
+  .lightbox-next { right: -10px; }
+  .why-image-badge { position: static; margin-top: 1.5rem; display: inline-flex; gap: 1rem; align-items: center; padding: 1rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Vanshika <span>Photography</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Luxury Wedding Photography</span>
+    <h1 class="hero-title">
+      <span class="hero-title-line">Capturing</span>
+      <span class="hero-title-line">Timeless Wedding</span>
+      <span class="hero-title-line">Moments</span>
+    </h1>
+    <p class="hero-sub">Luxury wedding photography that turns your special day into unforgettable visual memories — told with artistry, emotion and cinematic vision.</p>
+    <div class="hero-buttons">
+      <a href="#portfolio" class="btn-primary">View Portfolio</a>
+      <a href="https://wa.me/919829059803?text=Hello%2C%20I%20would%20like%20to%20book%20a%20wedding%20shoot%20with%20Vanshika%20Wedding%20Photography." class="btn-secondary" target="_blank">Book on WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="about" style="max-width:1400px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:center; padding:8rem 4rem;">
+  <div class="about-images reveal">
+    <img class="about-img-main" src="https://images.unsplash.com/photo-1537633468396-93f4c31e4e89?w=900&q=80" alt="Wedding Photography by Vanshika">
+    <img class="about-img-accent" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700&q=80" alt="Bridal Portrait">
+    <div class="about-stat">
+      <span class="about-stat-num">500+</span>
+      <span class="about-stat-label">Weddings Captured</span>
+    </div>
+  </div>
+  <div class="about-text">
+    <span class="section-label reveal">Our Story</span>
+    <h2 class="section-title reveal reveal-delay-1">We Don't Just Take Photos —<br><em>We Tell Your Story</em></h2>
+    <div style="height:1.5rem"></div>
+    <p class="reveal reveal-delay-2">At Vanshika Wedding Photography, we believe that every wedding is a masterpiece waiting to be told. Founded with a deep passion for emotional storytelling and cinematic artistry, we have spent years perfecting the art of capturing love in its most authentic form.</p>
+    <p class="reveal reveal-delay-2">From the quiet anticipation of the morning bridal preparations to the joyful tears of the first dance, we are there to immortalize every heartbeat of your special day. Our approach is gentle, unobtrusive and deeply human — we blend seamlessly into your celebration while crafting images that will move you for generations.</p>
+    <div class="about-signature reveal reveal-delay-3">Vanshika</div>
+    <div class="about-features reveal reveal-delay-3">
+      <div class="about-feature">
+        <h4>Cinematic Vision</h4>
+        <p>Every frame crafted like a scene from a film</p>
+      </div>
+      <div class="about-feature">
+        <h4>8+ Years Experience</h4>
+        <p>A decade of wedding stories documented</p>
+      </div>
+      <div class="about-feature">
+        <h4>Premium Editing</h4>
+        <p>Luxury color grading & retouching</p>
+      </div>
+      <div class="about-feature">
+        <h4>Pan-India Coverage</h4>
+        <p>Available across India & destination weddings</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <span class="section-label">What We Offer</span>
+    <h2 class="section-title">Our <em>Photography</em><br>Services</h2>
+    <p>From intimate elopements to grand celebrations, we offer a comprehensive suite of photography services tailored to your vision and love story.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <img class="service-card-img" src="https://images.unsplash.com/photo-1550005809-91ad75fb315f?w=800&q=80" alt="Wedding Photography">
+      <div class="service-card-content">
+        <span class="service-num">01</span>
+        <h3>Wedding Photography</h3>
+        <p>Complete coverage of your wedding day from getting ready to the final send-off, with cinematic storytelling and emotional depth.</p>
+        <span class="service-tag">Full Day Coverage</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <img class="service-card-img" src="https://images.unsplash.com/photo-1583939411023-14783179e581?w=800&q=80" alt="Pre-Wedding Photography">
+      <div class="service-card-content">
+        <span class="service-num">02</span>
+        <h3>Pre-Wedding Shoots</h3>
+        <p>Romantic couple sessions at curated locations that tell the story of your love before the big day arrives.</p>
+        <span class="service-tag">Outdoor & Indoor</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <img class="service-card-img" src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800&q=80" alt="Couple Portraits">
+      <div class="service-card-content">
+        <span class="service-num">03</span>
+        <h3>Couple Portraits</h3>
+        <p>Intimate and beautifully composed portrait sessions capturing the essence of your unique connection and chemistry.</p>
+        <span class="service-tag">Studio & Location</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <img class="service-card-img" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80" alt="Engagement Shoots">
+      <div class="service-card-content">
+        <span class="service-num">04</span>
+        <h3>Engagement Shoots</h3>
+        <p>Celebrate your engagement with a beautiful photo session that becomes a timeless memory of this milestone moment.</p>
+        <span class="service-tag">Candid & Posed</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <img class="service-card-img" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80" alt="Wedding Events">
+      <div class="service-card-content">
+        <span class="service-num">05</span>
+        <h3>Wedding Event Coverage</h3>
+        <p>Complete documentation of all wedding events — Haldi, Mehendi, Sangeet, and every cherished ritual in between.</p>
+        <span class="service-tag">Multi-Day Events</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <img class="service-card-img" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&q=80" alt="Bridal Portraits">
+      <div class="service-card-content">
+        <span class="service-num">06</span>
+        <h3>Bridal Portraits</h3>
+        <p>Stunning bridal portrait sessions that celebrate the beauty and radiance of the bride in all her splendor.</p>
+        <span class="service-tag">Luxury Portraits</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-header">
+    <span class="section-label reveal">Visual Stories</span>
+    <h2 class="section-title reveal reveal-delay-1">Our <em>Portfolio</em></h2>
+  </div>
+  <div class="portfolio-tabs reveal">
+    <button class="tab-btn active" onclick="filterPortfolio('all', this)">All Work</button>
+    <button class="tab-btn" onclick="filterPortfolio('weddings', this)">Weddings</button>
+    <button class="tab-btn" onclick="filterPortfolio('prewedding', this)">Pre-Wedding</button>
+    <button class="tab-btn" onclick="filterPortfolio('couples', this)">Couple Shoots</button>
+    <button class="tab-btn" onclick="filterPortfolio('events', this)">Events</button>
+  </div>
+  <div class="portfolio-grid" id="portfolioGrid">
+    <div class="portfolio-item" data-cat="weddings" onclick="openLightbox(0)">
+      <img src="https://images.unsplash.com/photo-1519741347686-c1e0aadf4611?w=1200&q=80" alt="Wedding Photography">
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-icon">+</div>
+        <div><div class="portfolio-overlay-tag">Weddings</div><div class="portfolio-overlay-text">The Sacred Vows</div></div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="prewedding" onclick="openLightbox(1)">
+      <img src="https://images.unsplash.com/photo-1583939411023-14783179e581?w=800&q=80" alt="Pre-Wedding">
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-icon">+</div>
+        <div><div class="portfolio-overlay-tag">Pre-Wedding</div><div class="portfolio-overlay-text">Before Forever</div></div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="couples" onclick="openLightbox(2)">
+      <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800&q=80" alt="Couple">
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-icon">+</div>
+        <div><div class="portfolio-overlay-tag">Couples</div><div class="portfolio-overlay-text">Just the Two</div></div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="events" onclick="openLightbox(3)">
+      <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80" alt="Event">
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-icon">+</div>
+        <div><div class="portfolio-overlay-tag">Events</div><div class="portfolio-overlay-text">Sangeet Night</div></div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="weddings" onclick="openLightbox(4)">
+      <img src="https://images.unsplash.com/photo-1537633468396-93f4c31e4e89?w=800&q=80" alt="Bridal">
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-icon">+</div>
+        <div><div class="portfolio-overlay-tag">Weddings</div><div class="portfolio-overlay-text">Bridal Radiance</div></div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="prewedding" onclick="openLightbox(5)">
+      <img src="https://images.unsplash.com/photo-1529636444744-adffc9135a5e?w=1200&q=80" alt="Pre-Wedding">
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-icon">+</div>
+        <div><div class="portfolio-overlay-tag">Pre-Wedding</div><div class="portfolio-overlay-text">Golden Hours</div></div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="couples" onclick="openLightbox(6)">
+      <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80" alt="Couple">
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-icon">+</div>
+        <div><div class="portfolio-overlay-tag">Couples</div><div class="portfolio-overlay-text">Eternal Embrace</div></div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="events" onclick="openLightbox(7)">
+      <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&q=80" alt="Event">
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-icon">+</div>
+        <div><div class="portfolio-overlay-tag">Events</div><div class="portfolio-overlay-text">Joyful Moments</div></div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="weddings" onclick="openLightbox(8)">
+      <img src="https://images.unsplash.com/photo-1550005809-91ad75fb315f?w=800&q=80" alt="Wedding Ceremony">
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-icon">+</div>
+        <div><div class="portfolio-overlay-tag">Weddings</div><div class="portfolio-overlay-text">The Grand Ceremony</div></div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="prewedding" onclick="openLightbox(9)">
+      <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&q=80" alt="Pre-Wedding">
+      <div class="portfolio-overlay">
+        <div class="portfolio-overlay-icon">+</div>
+        <div><div class="portfolio-overlay-tag">Pre-Wedding</div><div class="portfolio-overlay-text">Whispered Promises</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="handleLightboxClick(event)">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">✕ Close</button>
+    <button class="lightbox-nav lightbox-prev" onclick="event.stopPropagation(); changeLightbox(-1)">&#8592;</button>
+    <img id="lightboxImg" src="" alt="Portfolio Image">
+    <button class="lightbox-nav lightbox-next" onclick="event.stopPropagation(); changeLightbox(1)">&#8594;</button>
+  </div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="why-inner">
+    <div style="text-align:center; max-width:650px; margin:0 auto;">
+      <span class="section-label reveal">Why Vanshika</span>
+      <h2 class="section-title reveal reveal-delay-1">Crafted With <em>Passion,</em><br>Delivered With <em>Excellence</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-image reveal">
+        <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=900&q=80" alt="Why Choose Vanshika Wedding Photography">
+        <div class="why-image-badge">
+          <span class="num">100%</span>
+          <span class="lbl">Client Satisfaction</span>
+        </div>
+      </div>
+      <div class="why-points">
+        <div class="why-point reveal">
+          <div class="why-point-icon">✦</div>
+          <div>
+            <h4>Professional Wedding Photography Expertise</h4>
+            <p>With over 8 years and 500+ weddings captured, our expertise in wedding photography is unmatched. We understand the rhythm of wedding days and anticipate precious moments before they unfold.</p>
+          </div>
+        </div>
+        <div class="why-point reveal reveal-delay-1">
+          <div class="why-point-icon">◈</div>
+          <div>
+            <h4>Creative Storytelling Approach</h4>
+            <p>Every wedding has a unique narrative. We approach each celebration as a visual storyteller, crafting a cohesive photographic journey that captures not just faces, but feelings, connections and memories.</p>
+          </div>
+        </div>
+        <div class="why-point reveal reveal-delay-2">
+          <div class="why-point-icon">⬡</div>
+          <div>
+            <h4>High-End Editing & Cinematic Color Grading</h4>
+            <p>Our post-production process transforms every image into a work of art. Each photograph is meticulously edited with our signature cinematic color palette to create a timeless, film-inspired aesthetic.</p>
+          </div>
+        </div>
+        <div class="why-point reveal reveal-delay-3">
+          <div class="why-point-icon">◇</div>
+          <div>
+            <h4>Reliable Service & Fast Delivery</h4>
+            <p>We understand the excitement of reliving your wedding memories. Our professional workflow ensures your edited gallery is delivered within the promised timeframe, without any compromise on quality.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header">
+    <span class="section-label reveal">Client Stories</span>
+    <h2 class="section-title reveal reveal-delay-1">Words From Our <em>Beloved</em> Couples</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Vanshika captured our wedding day in a way we never imagined possible. Every photograph is a masterpiece — the lighting, the emotion, the composition. We still get emotional looking through our album. Truly the best decision we made for our wedding.</p>
+      <div class="testimonial-author">
+        <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80" alt="Priya & Rohit">
+        <div>
+          <div class="testimonial-name">Priya & Rohit Sharma</div>
+          <div class="testimonial-event">Wedding — Jaipur, 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">The pre-wedding shoot was absolutely magical. Vanshika has this incredible ability to make you feel completely comfortable in front of the camera. The photos look like they're straight out of a Bollywood film. We are so in love with every single shot!</p>
+      <div class="testimonial-author">
+        <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=100&q=80" alt="Ananya & Karan">
+        <div>
+          <div class="testimonial-name">Ananya & Karan Mehta</div>
+          <div class="testimonial-event">Pre-Wedding — Udaipur, 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">We hired Vanshika for our entire wedding week — Mehendi, Sangeet, and the main ceremony. The level of professionalism and artistry was outstanding. They captured moments we didn't even know were happening. Our parents were moved to tears seeing the final album.</p>
+      <div class="testimonial-author">
+        <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=100&q=80" alt="Sneha & Arjun">
+        <div>
+          <div class="testimonial-name">Sneha & Arjun Kapoor</div>
+          <div class="testimonial-event">Full Wedding Week — Delhi, 2023</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">The editing style is phenomenal — that cinematic, warm-toned look that makes every photo feel like a scene from a movie. Vanshika understood our vision perfectly and delivered beyond our expectations. Worth every penny and we'd choose them again in a heartbeat.</p>
+      <div class="testimonial-author">
+        <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1521119989659-a83eee488004?w=100&q=80" alt="Divya & Vikram">
+        <div>
+          <div class="testimonial-name">Divya & Vikram Nair</div>
+          <div class="testimonial-event">Destination Wedding — Goa, 2023</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div style="text-align:center; margin-bottom:1rem;">
+      <span class="section-label reveal">Get In Touch</span>
+      <h2 class="section-title reveal reveal-delay-1">Let's Create <em>Your</em><br>Love Story Together</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-info-item">
+          <span class="lbl">Call / WhatsApp</span>
+          <a href="tel:+919829059803">+91 98290 59803</a>
+        </div>
+        <div class="contact-info-item">
+          <span class="lbl">WhatsApp Direct</span>
+          <a href="https://wa.me/919829059803" target="_blank">Chat with us on WhatsApp</a>
+        </div>
+        <div class="contact-info-item">
+          <span class="lbl">Google Business</span>
+          <a href="https://share.google/FQPQBE1kTNHiw98oX" target="_blank">View Our Google Profile</a>
+        </div>
+        <div class="contact-info-item">
+          <span class="lbl">Location</span>
+          <p>Available across India<br>& Destination Weddings</p>
+        </div>
+        <div class="map-container">
+          <iframe src="https://maps.google.com/maps?q=Vanshika+Wedding+Photography+Rajasthan&output=embed" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal reveal-delay-1">
+        <h3>Send an Enquiry</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="cName" placeholder="Full Name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="cPhone" placeholder="+91 XXXXX XXXXX">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Type of Shoot</label>
+            <select id="cShoot">
+              <option value="">Select Service</option>
+              <option>Wedding Photography</option>
+              <option>Pre-Wedding Photography</option>
+              <option>Couple Portraits</option>
+              <option>Engagement Shoot</option>
+              <option>Wedding Event Coverage</option>
+              <option>Bridal Portraits</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Event Date</label>
+            <input type="date" id="cDate">
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>Message</label>
+          <textarea id="cMsg" placeholder="Tell us about your wedding vision, venue, or any special requirements..."></textarea>
+        </div>
+        <button class="form-submit" onclick="sendWhatsApp()">Send Enquiry via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo">Vanshika Photography</span>
+      <p>Luxury wedding photography that captures the emotion, beauty and timeless moments of your special day with artistry and cinematic vision.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Wedding Photography</a></li>
+        <li><a href="#services">Pre-Wedding Shoots</a></li>
+        <li><a href="#services">Couple Portraits</a></li>
+        <li><a href="#services">Engagement Shoots</a></li>
+        <li><a href="#services">Event Coverage</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#testimonials">Client Stories</a></li>
+        <li><a href="#contact">Book a Shoot</a></li>
+        <li><a href="https://share.google/FQPQBE1kTNHiw98oX" target="_blank">Google Business</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Vanshika Wedding Photography. All Rights Reserved.</p>
+    <p style="color: rgba(136,136,136,0.4);">Cinematic Wedding Photography</p>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="wa-float" href="https://wa.me/919829059803?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20wedding%20photography%20services." target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 60) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── PORTFOLIO FILTER ──
+function filterPortfolio(cat, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.portfolio-item').forEach(item => {
+    if (cat === 'all' || item.dataset.cat === cat) {
+      item.style.display = '';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+// ── LIGHTBOX ──
+const lightboxImages = [
+  'https://images.unsplash.com/photo-1519741347686-c1e0aadf4611?w=1600&q=90',
+  'https://images.unsplash.com/photo-1583939411023-14783179e581?w=1600&q=90',
+  'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1600&q=90',
+  'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1600&q=90',
+  'https://images.unsplash.com/photo-1537633468396-93f4c31e4e89?w=1600&q=90',
+  'https://images.unsplash.com/photo-1529636444744-adffc9135a5e?w=1600&q=90',
+  'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1600&q=90',
+  'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1600&q=90',
+  'https://images.unsplash.com/photo-1550005809-91ad75fb315f?w=1600&q=90',
+  'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1600&q=90',
+];
+let currentImg = 0;
+function openLightbox(idx) {
+  currentImg = idx;
+  document.getElementById('lightboxImg').src = lightboxImages[idx];
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function changeLightbox(dir) {
+  currentImg = (currentImg + dir + lightboxImages.length) % lightboxImages.length;
+  document.getElementById('lightboxImg').src = lightboxImages[currentImg];
+}
+function handleLightboxClick(e) {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') changeLightbox(-1);
+  if (e.key === 'ArrowRight') changeLightbox(1);
+});
+
+// ── WHATSAPP FORM ──
+function sendWhatsApp() {
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const shoot = document.getElementById('cShoot').value;
+  const date = document.getElementById('cDate').value;
+  const msg = document.getElementById('cMsg').value.trim();
+  if (!name || !phone) { alert('Please fill in your name and phone number.'); return; }
+  const text = `New Inquiry from Vanshika Wedding Photography Website\n\nName: ${name}\nPhone: ${phone}\nShoot Type: ${shoot || 'Not specified'}\nEvent Date: ${date || 'Not specified'}\nMessage: ${msg || 'No message'}`;
+  window.open(`https://wa.me/919829059803?text=${encodeURIComponent(text)}`, '_blank');
+}
+</script>
+</body>
+</html>
